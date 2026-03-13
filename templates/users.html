@@ -1,0 +1,26 @@
+
+<!-- courses/index.html -->
+
+{% extends "layout.html" %}
+
+<!-- этот блок заменит блок title из родительского шаблона -->
+{% block title %}Пользователи{% endblock %}
+
+<!-- этот блок заменит блок content из родительского шаблона -->
+{% block content %}
+<form action="/users" method="get">
+    <input type="search" name="query" value="{{ search }}"/>
+    <input  type="submit" value="search"/>
+</form>
+
+<h1>Hello!</h1>
+<table>
+{% for user in users %}
+    <tr>
+        <td>
+            {{ user["name"] }}
+        </td>
+    </tr>
+{% endfor %}
+</table>
+{% endblock %}
